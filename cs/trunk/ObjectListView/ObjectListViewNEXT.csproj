@@ -14,10 +14,11 @@
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/ppw0/ObjectListViewNEXT</RepositoryUrl>
     <PackageProjectUrl>https://github.com/ppw0/ObjectListViewNEXT</PackageProjectUrl>
-    <PackageVersion>2.9.5</PackageVersion>
-    <Version>2.9.5</Version>
-    <FileVersion>2.9.5</FileVersion>
-    <AssemblyVersion>2.9.5</AssemblyVersion>
+    <PackageVersion>2.9.6-git-231832b</PackageVersion>
+    <Version>2.9.6-git-231832b</Version>
+    <InformationalVersion>2.9.6-git-231832b</InformationalVersion>
+    <FileVersion>2.9.6.0</FileVersion>
+    <AssemblyVersion>2.9.6.0</AssemblyVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IncludeSymbols>True</IncludeSymbols>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
