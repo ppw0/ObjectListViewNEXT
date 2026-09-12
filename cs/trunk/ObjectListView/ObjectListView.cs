@@ -10682,6 +10682,7 @@ namespace BrightIdeasSoftware
         /// Force the hot item to be recalculated
         /// </summary>
         public virtual void RefreshHotItem() {
+            if (!this.UseHotItem && !this.UseHyperlinks && !this.UseHotControls) return;
             this.UpdateHotItem(this.PointToClient(Cursor.Position));
         }
 
@@ -11181,7 +11182,7 @@ namespace BrightIdeasSoftware
         }
 
         private bool ShouldShowOverlays() {
-            // If we are in design mode, we don’t show the overlays
+            // If we are in design mode, we don't show the overlays
             if (this.DesignMode)
                 return false;
 

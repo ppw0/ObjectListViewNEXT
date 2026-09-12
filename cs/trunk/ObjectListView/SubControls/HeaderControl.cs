@@ -672,6 +672,7 @@ namespace BrightIdeasSoftware {
 
         private bool cachedNeedsCustomDraw;
         private IntPtr fontHandle;
+        private Rectangle lastLayoutBounds;
 
         /// <summary>
         /// The message divides a ListView's space between the header and the rows of the listview.
@@ -704,10 +705,18 @@ namespace BrightIdeasSoftware {
                 Marshal.StructureToPtr(wpos, hdlayout.pwpos, false);
             }
 
-            this.ListView.BeginInvoke((MethodInvoker) delegate {
-                this.Invalidate();
-                this.ListView.Invalidate();
-            });
+            // Scrolling also requests header layout without changing its geometry. Only a changed
+            // layout needs a deferred repaint of the entire list.
+            Rectangle layoutBounds = new Rectangle(wpos.x, wpos.y, wpos.cx, wpos.cy);
+            if (layoutBounds != this.lastLayoutBounds) {
+                this.lastLayoutBounds = layoutBounds;
+                this.ListView.BeginInvoke((MethodInvoker) delegate {
+                    if (this.ListView.IsDisposed || !this.ListView.IsHandleCreated) return;
+                    this.Invalidate();
+                    this.ListView.Invalidate();
+                });
+            }
+            
             return false;
         }
 
@@ -717,6 +726,7 @@ namespace BrightIdeasSoftware {
         /// <param name="m"></param>
         /// <returns></returns>
         protected bool HandleDestroy(ref Message m) {
+            this.lastLayoutBounds = Rectangle.Empty;
             if (this.toolTip != null) {
                 this.toolTip.Showing -= new EventHandler<ToolTipShowingEventArgs>(this.ListView.HeaderToolTipShowingCallback);
             }
