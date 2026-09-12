@@ -1,4 +1,4 @@
-/*
+﻿/*
  * HeaderControl - A limited implementation of HeaderControl
  *
  * Author: Phillip Piper
@@ -58,7 +58,6 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms.VisualStyles;
 using System.Drawing.Drawing2D;
 using BrightIdeasSoftware.Properties;
-using System.Security.Permissions;
 
 namespace BrightIdeasSoftware {
 
@@ -394,7 +393,6 @@ namespace BrightIdeasSoftware {
         /// Override the basic message pump
         /// </summary>
         /// <param name="m"></param>
-        [SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.UnmanagedCode)]
         protected override void WndProc(ref Message m) {
             const int WM_DESTROY = 2;
             const int WM_SETCURSOR = 0x20;

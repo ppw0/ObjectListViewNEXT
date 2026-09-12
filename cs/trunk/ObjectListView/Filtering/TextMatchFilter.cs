@@ -42,6 +42,7 @@ using System.Drawing;
 
 namespace BrightIdeasSoftware {
 
+    /// <summary>defines a filter that can report matching text ranges</summary>
     public interface ITextMatchFilter: IModelFilter {
         /// <summary>
         /// Find all the ways in which this filter matches the given string.
@@ -375,6 +376,7 @@ namespace BrightIdeasSoftware {
 
         #region Implementation members
 
+        /// <summary>contains the matching strategies used by this filter</summary>
         protected List<TextMatchingStrategy> MatchingStrategies = new List<TextMatchingStrategy>();
 
         #endregion

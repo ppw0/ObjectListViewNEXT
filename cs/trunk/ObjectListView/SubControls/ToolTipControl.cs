@@ -1,4 +1,4 @@
-/*
+﻿/*
  * ToolTipControl - A limited wrapper around a Windows tooltip control
  *
  * For some reason, the ToolTip class in the .NET framework is implemented in a significantly
@@ -41,7 +41,6 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using System.Security.Permissions;
 
 namespace BrightIdeasSoftware
 {
@@ -643,7 +642,6 @@ namespace BrightIdeasSoftware
         /// Mess with the basic message pump of the tooltip
         /// </summary>
         /// <param name="msg"></param>
-        [SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.UnmanagedCode)]       
         override protected void WndProc(ref Message msg) {
             //System.Diagnostics.Trace.WriteLine(String.Format("xx {0:x}", msg.Msg));
             switch (msg.Msg) {

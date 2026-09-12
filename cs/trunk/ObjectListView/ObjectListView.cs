@@ -1,4 +1,4 @@
-/*
+﻿/*
  * ObjectListView - A listview to show various aspects of a collection of objects
  *
  * Author: Phillip Piper
@@ -1825,7 +1825,7 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The image list from which group header will take their images"),
          DefaultValue(null)]
-        public ImageList GroupImageList {
+        public new ImageList GroupImageList {
             get { return this.groupImageList; }
             set {
                 this.groupImageList = value;
@@ -5624,16 +5624,25 @@ namespace BrightIdeasSoftware
         public class ObjectListViewState
         {
 // ReSharper disable NotAccessedField.Global
+            /// <summary>gets or sets the state format version</summary>
             public int VersionNumber { get; set; } = 1;
 // ReSharper restore NotAccessedField.Global
+            /// <summary>gets or sets the number of columns in the state</summary>
             public int NumberOfColumns { get; set; } = 1;
+            /// <summary>gets or sets the view mode in the state</summary>
             public View CurrentView { get; set; }
+            /// <summary>gets or sets the sorted column index in the state</summary>
             public int SortColumn { get; set; } = -1;
+            /// <summary>gets or sets whether groups are shown in the state</summary>
             public bool IsShowingGroups { get; set; }
+            /// <summary>gets or sets the last sort order in the state</summary>
             public SortOrder LastSortOrder { get; set; } = SortOrder.None;
 // ReSharper disable FieldCanBeMadeReadOnly.Global
+            /// <summary>gets or sets the column visibility values in the state</summary>
             public List<bool> ColumnIsVisible { get; set; } = new List<bool>();
+            /// <summary>gets or sets the column display indices in the state</summary>
             public List<int> ColumnDisplayIndicies { get; set; } = new List<int>();
+            /// <summary>gets or sets the column widths in the state</summary>
             public List<int> ColumnWidths { get; set; } = new List<int>();
 // ReSharper restore FieldCanBeMadeReadOnly.Global
         }
@@ -7254,6 +7263,7 @@ namespace BrightIdeasSoftware
         /// <param name="columnIndex">The index of the header that was clicked. This
         /// can be -1, indicating that the header was clicked outside of a column</param>
         /// <param name="pt">Where should the menu be shown</param>
+        /// <param name="menu">the menu to show</param>
         /// <returns>True if a menu was displayed</returns>
         protected virtual bool ShowHeaderRightClickMenu(int columnIndex, ToolStripDropDown menu, Point pt) {
             if (menu.Items.Count > 0) {

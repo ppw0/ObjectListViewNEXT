@@ -300,6 +300,7 @@ namespace BrightIdeasSoftware
 
         #region IOverlay Members
 
+        /// <summary>draws the tint over the decorated column</summary>
         public override void DrawDecoration(ObjectListView olv, Graphics g, Rectangle r, Rectangle columnBounds) {
             g.FillRectangle(this.tintBrush, columnBounds);
         }
@@ -311,7 +312,9 @@ namespace BrightIdeasSoftware
     /// Specify on which side edge the decoration will be drawn
     /// </summary>
     public enum ColumnEdge {
+        /// <summary>the left edge</summary>
         Left,
+        /// <summary>the right edge</summary>
         Right
     }
 
@@ -373,6 +376,7 @@ namespace BrightIdeasSoftware
 
         #region IOverlay Members
 
+        /// <summary>draws a line on the decorated column edge</summary>
         public override void DrawDecoration(ObjectListView olv, Graphics g, Rectangle r, Rectangle columnBounds) {
             float left = CalculateEdge(columnBounds);
             g.DrawLine(this.Pen, left, columnBounds.Top, left, columnBounds.Bottom);

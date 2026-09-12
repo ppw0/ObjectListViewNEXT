@@ -1,4 +1,4 @@
-/*
+﻿/*
  * CellEditors - Several slightly modified controls that are used as cell editors within ObjectListView.
  *
  * Author: Phillip Piper
@@ -48,9 +48,11 @@ namespace BrightIdeasSoftware
     /// values from ObjectListView
     /// </summary>
     public interface IOlvEditor {
+        /// <summary>gets or sets the editor value</summary>
         object Value { get; set; }
     }
 
+    /// <summary>provides utilities for cell editor controls</summary>
     public static class ControlUtilities {
 
         /// <summary>

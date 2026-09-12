@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Events - All the events that can be triggered within an ObjectListView.
  *
  * Author: Phillip Piper
@@ -2517,6 +2517,7 @@ namespace BrightIdeasSoftware {
     /// Tells the world that a column header was right clicked
     /// </summary>
     public class ColumnRightClickEventArgs : ColumnClickEventArgs {
+        /// <summary>initializes a column right click event</summary>
         public ColumnRightClickEventArgs(int columnIndex, ToolStripDropDown menu, Point location) : base(columnIndex) {
             MenuStrip = menu;
             Location = location;
