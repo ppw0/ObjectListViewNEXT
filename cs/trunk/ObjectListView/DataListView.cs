@@ -1,4 +1,4 @@
-/*
+﻿/*
  * DataListView - A data-bindable listview
  *
  * Author: Phillip Piper
@@ -126,7 +126,8 @@ namespace BrightIdeasSoftware
         /// <see cref="ObjectListView.Reset()"/>.</para>
         /// </remarks>
         [Category("Data"),
-        TypeConverter("System.Windows.Forms.Design.DataSourceConverter, System.Design")]
+        TypeConverter("System.Windows.Forms.Design.DataSourceConverter, System.Design"),
+        DefaultValue(null)]
         public virtual Object DataSource
         {
             get { return this.Adapter.DataSource; }

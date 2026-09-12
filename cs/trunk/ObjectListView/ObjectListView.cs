@@ -595,13 +595,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
-using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
-using System.Runtime.Serialization.Formatters;
 using System.Threading;
 using System.Text.Json;
 
@@ -724,33 +721,6 @@ namespace BrightIdeasSoftware
         public static bool IsLeftMouseDown {
             get { return (Control.MouseButtons & MouseButtons.Left) == MouseButtons.Left; }
         }
-
-        /// <summary>
-        /// Gets whether the program running on Vista or later?
-        /// </summary>
-        public static bool IsVistaOrLater {
-            get {
-                if (!ObjectListView.sIsVistaOrLater.HasValue)
-                    ObjectListView.sIsVistaOrLater = Environment.OSVersion.Version.Major >= 6;
-                return ObjectListView.sIsVistaOrLater.Value;
-            }
-        }
-        private static bool? sIsVistaOrLater;
-
-        /// <summary>
-        /// Gets whether the program running on Win7 or later?
-        /// </summary>
-        public static bool IsWin7OrLater {
-            get {
-                if (!ObjectListView.sIsWin7OrLater.HasValue) {
-                    // For some reason, Win7 is v6.1, not v7.0
-                    Version version = Environment.OSVersion.Version;
-                    ObjectListView.sIsWin7OrLater = version.Major > 6 || (version.Major == 6 && version.Minor > 0);
-                }
-                return ObjectListView.sIsWin7OrLater.Value;
-            }
-        }
-        private static bool? sIsWin7OrLater;
 
         /// <summary>
         /// Gets or sets how what smoothing mode will be applied to graphic operations.
@@ -1240,6 +1210,7 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Should this list show checkboxes?
         /// </summary>
+        [DefaultValue(false)]
         public new bool CheckBoxes {
             get { return base.CheckBoxes; }
             set {
@@ -1902,12 +1873,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets whether or not the groups in this ObjectListView should be collapsible.
         /// </summary>
-        /// <remarks>
-        /// This feature only works under Vista and later.
-        /// </remarks>
         [Browsable(true),
          Category("ObjectListView"),
-         Description("Should the groups in this control be collapsible (Vista and later only)."),
+         Description("Should the groups in this control be collapsible."),
          DefaultValue(true)]
         public bool HasCollapsibleGroups {
             get { return hasCollapsibleGroups; }
@@ -3194,14 +3162,12 @@ namespace BrightIdeasSoftware
         /// AND recreate the handle. Recreating the handle is a problem 
         /// since it makes our checkbox style disappear. 
         /// </para>
-        /// <para>
-        /// This property doesn't work on XP.</para>
         /// </remarks>
         [Category("ObjectListView"),
         Description("Will the control will show column headers in all views?"),
         DefaultValue(true)]
         public bool ShowHeaderInAllViews {
-            get { return ObjectListView.IsVistaOrLater && showHeaderInAllViews; }
+            get { return showHeaderInAllViews; }
             set {
                 if (showHeaderInAllViews == value)
                     return;
@@ -3238,6 +3204,7 @@ namespace BrightIdeasSoftware
         /// as this will work:
         /// <code>listView1.SmallImageList = listView1.SmallImageList;</code></para>
         /// </remarks>
+        [DefaultValue(null)]
         public new ImageList SmallImageList {
             get { return this.shadowedImageList; }
             set {
@@ -5518,10 +5485,7 @@ namespace BrightIdeasSoftware
                 olvState.ColumnWidths.Add(column.Width);
             }
 
-// begin nasisakk modification: BianryFormatter is deprecated in net70. Replace it with JsonSerializer
-// but continue to use a byte array to maintain the existing api
             return System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(olvState));
-// end nasisakk modification
         }
 
         /// <summary>
@@ -5531,46 +5495,6 @@ namespace BrightIdeasSoftware
         /// <param name="state">A byte array returned from SaveState()</param>
         /// <returns>Returns true if the state was restored</returns>
         public virtual bool RestoreState(byte[] state) {
-            /*
-            using (MemoryStream ms = new MemoryStream(state)) {
-                BinaryFormatter deserializer = new BinaryFormatter();
-                ObjectListViewState olvState;
-                try {
-                    olvState = deserializer.Deserialize(ms) as ObjectListViewState;
-                } catch (System.Runtime.Serialization.SerializationException) {
-                    return false;
-                }
-                // The number of columns has changed. We have no way to match old
-                // columns to the new ones, so we just give up.
-                if (olvState == null || olvState.NumberOfColumns != this.AllColumns.Count)
-                    return false;
-                if (olvState.SortColumn == -1) {
-                    this.PrimarySortColumn = null;
-                    this.PrimarySortOrder = SortOrder.None;
-                } else {
-                    this.PrimarySortColumn = this.AllColumns[olvState.SortColumn];
-                    this.PrimarySortOrder = olvState.LastSortOrder;
-                }
-                for (int i = 0; i < olvState.NumberOfColumns; i++) {
-                    OLVColumn column = this.AllColumns[i];
-                    column.Width = (int)olvState.ColumnWidths[i];
-                    column.IsVisible = (bool)olvState.ColumnIsVisible[i];
-                    column.LastDisplayIndex = (int)olvState.ColumnDisplayIndicies[i];
-                }
-// ReSharper disable RedundantCheckBeforeAssignment
-                if (olvState.IsShowingGroups != this.ShowGroups)
-// ReSharper restore RedundantCheckBeforeAssignment
-                    this.ShowGroups = olvState.IsShowingGroups;
-                if (this.View == olvState.CurrentView)
-                    this.RebuildColumns();
-                else
-                    this.View = olvState.CurrentView;
-            }
-
-            return true;
-            */
-// begin nasisakk modification: BianryFormatter is deprecated in net70. Replace it with JsonSerializer
-// but continue to use a byte array to maintain the existing api
             ObjectListViewState olvState;
             try
             {
@@ -5580,7 +5504,6 @@ namespace BrightIdeasSoftware
             {
                 return false;
             }
-// end nasisakk modification
             // The number of columns has changed. We have no way to match old
             // columns to the new ones, so we just give up.
             if (olvState == null || olvState.NumberOfColumns != this.AllColumns.Count)
@@ -5614,13 +5537,9 @@ namespace BrightIdeasSoftware
             return true;
         }
 
-        // begin nasisakk modification: In order to move away from BinaryFormatter (which is now deprecated) to json, 
-        // ObjectListViewState is now public and everything is a property. The ArrayLists are also converted to
-        // List<bool> / List<int> so json serialization is simpler.
         /// <summary>
         /// Instances of this class are used to store the state of an ObjectListView.
         /// </summary>
-        [Serializable]
         public class ObjectListViewState
         {
 // ReSharper disable NotAccessedField.Global
@@ -5712,16 +5631,6 @@ namespace BrightIdeasSoftware
         /// <returns>True if the event was completely handled</returns>
         protected virtual bool HandleEndScroll(ref Message m) {
             //System.Diagnostics.Debug.WriteLine("LVN_BEGINSCROLL");
-
-            // There is a bug in ListView under XP that causes the gridlines to be incorrectly scrolled
-            // when the left button is clicked to scroll. This is supposedly documented at
-            // KB 813791, but I couldn't find it anywhere. You can follow this thread to see the discussion
-            // http://www.ureader.com/msg/1484143.aspx
-
-            if (!ObjectListView.IsVistaOrLater && ObjectListView.IsLeftMouseDown && this.GridLines) {
-                this.Invalidate();
-                this.Update();
-            }
 
             return false;
         }
@@ -6693,7 +6602,7 @@ namespace BrightIdeasSoftware
                     return true;
             }
 
-            if (ObjectListView.IsVistaOrLater && this.HasCollapsibleGroups)
+            if (this.HasCollapsibleGroups)
                 base.DefWndProc(ref m);
 
             return false;

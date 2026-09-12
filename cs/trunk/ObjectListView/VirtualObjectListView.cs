@@ -1,4 +1,4 @@
-/*
+﻿/*
  * VirtualObjectListView - A virtual listview delays fetching model objects until they are actually displayed.
  *
  * Author: Phillip Piper
@@ -137,8 +137,7 @@ namespace BrightIdeasSoftware
         [Browsable(false)]
         public override bool CanShowGroups {
             get {
-                // Virtual lists need Vista and a grouping strategy to show groups
-                return (ObjectListView.IsVistaOrLater && this.GroupingStrategy != null);
+                return this.GroupingStrategy != null;
             }
         }
 
@@ -248,6 +247,7 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// This property is an implementation detail and should not be altered.
         /// </remarks>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         protected internal bool CheckedObjectsMustStillExistInList {
             get { return checkedObjectsMustStillExistInList; }
             set { checkedObjectsMustStillExistInList = value; }
@@ -344,8 +344,7 @@ namespace BrightIdeasSoftware
          DefaultValue(true)]
         override public bool ShowGroups {
             get {
-                // Pre-Vista, virtual lists cannot show groups
-                return ObjectListView.IsVistaOrLater && this.showGroups;
+                return this.showGroups;
             }
             set {
                 this.showGroups = value;
@@ -397,13 +396,7 @@ namespace BrightIdeasSoftware
 
                 // Get around the 'private' marker on 'virtualListSize' field using reflection
                 if (virtualListSizeFieldInfo == null) {
-// begin nasisakk modification: in net7.0, microsoft renamed a number of private members to have the underscore prefix
-#if NET7_0_OR_GREATER
                     virtualListSizeFieldInfo = typeof(ListView).GetField("_virtualListSize", BindingFlags.NonPublic | BindingFlags.Instance);
-#else
-                    virtualListSizeFieldInfo = typeof(ListView).GetField("virtualListSize", BindingFlags.NonPublic | BindingFlags.Instance);
-#endif
-                    // end nasisakk modification
                     System.Diagnostics.Debug.Assert(virtualListSizeFieldInfo != null);
                 }
 

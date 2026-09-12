@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Renderers - A collection of useful renderers that are used to owner draw a cell in an ObjectListView
  *
  * Author: Phillip Piper
@@ -3796,6 +3796,7 @@ namespace BrightIdeasSoftware {
         /// </summary>
         [Category("ObjectListView"),
         Description("The extra space that surrounds the cell when the SizingMode is TextBounds")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Size? ButtonPadding
         {
             get { return this.buttonPadding; }

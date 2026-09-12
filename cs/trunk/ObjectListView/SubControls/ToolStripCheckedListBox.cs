@@ -27,6 +27,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 using System.Windows.Forms;
 using System.Drawing;
@@ -70,6 +71,7 @@ namespace BrightIdeasSoftware {
         /// <summary>
         /// Gets or sets whether an item should be checked when it is clicked
         /// </summary>
+        [DefaultValue(false)]
         public bool CheckedOnClick {
             get {
                 return this.CheckedListBoxControl.CheckOnClick;

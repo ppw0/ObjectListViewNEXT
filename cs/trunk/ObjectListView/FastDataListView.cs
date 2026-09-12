@@ -101,7 +101,8 @@ namespace BrightIdeasSoftware
         /// also be used to navigate relations between lists.</para>
         /// </remarks>
         [Category("Data"),
-        TypeConverter("System.Windows.Forms.Design.DataSourceConverter, System.Design")]
+        TypeConverter("System.Windows.Forms.Design.DataSourceConverter, System.Design"),
+        DefaultValue(null)]
         public virtual Object DataSource {
             get { return this.Adapter.DataSource; }
             set { this.Adapter.DataSource = value; }
