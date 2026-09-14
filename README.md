@@ -57,8 +57,8 @@ problems that have been present since the project's inception.
 The solution contains
 
 * the [project file](ObjectListView/ObjectListViewNEXT.csproj),
-* the [modern demo project](cs/trunk/Demo/Demo.csproj), and
-* the [NUnit regression suite](cs/trunk/Tests/Tests.csproj).
+* the [modern demo project](Demo/Demo.csproj), and
+* the [NUnit regression suite](Tests/Tests.csproj).
 
 Application reference and build instructions are included below.
 
@@ -72,10 +72,10 @@ Requirements
 To build and run this project, run these commands from the repository root:
 
 ```powershell
-dotnet restore cs\trunk\ObjectListViewNEXT.sln --configfile NuGet.Config --locked-mode -warnaserror
-dotnet build cs\trunk\ObjectListViewNEXT.sln -c Debug --no-restore -warnaserror
-dotnet test cs\trunk\Tests\Tests.csproj -c Debug --no-build --no-restore
-dotnet run --project cs\trunk\Demo\Demo.csproj -c Debug --no-build
+dotnet restore ObjectListViewNEXT.sln --configfile NuGet.Config --locked-mode -warnaserror
+dotnet build ObjectListViewNEXT.sln -c Debug --no-restore -warnaserror
+dotnet test Tests\Tests.csproj -c Debug --no-build --no-restore
+dotnet run --project Demo\Demo.csproj -c Debug --no-build
 ```
 
 ## NuGet
