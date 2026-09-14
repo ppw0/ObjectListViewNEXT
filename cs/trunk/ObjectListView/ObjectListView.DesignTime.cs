@@ -73,12 +73,9 @@ namespace BrightIdeasSoftware.Design
         public override void Initialize(IComponent component) {
             // Debug.WriteLine("ObjectListViewDesigner.Initialize");
 
-            // Use reflection to bypass the "internal" marker on ListViewDesigner
-            // If we can't get the unversioned designer, look specifically for .NET 4.0 version of it.
-            Type tListViewDesigner = Type.GetType("System.Windows.Forms.Design.ListViewDesigner, System.Design") ??
-                                     Type.GetType("System.Windows.Forms.Design.ListViewDesigner, System.Design, " +
-                                                  "Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a");
-            if (tListViewDesigner == null) throw new ArgumentException("Could not load ListViewDesigner");
+            // resolve the internal designer from the current WinForms design assembly
+            Type tListViewDesigner = typeof(ControlDesigner).Assembly.GetType(
+                "System.Windows.Forms.Design.ListViewDesigner", throwOnError: true);
 
             this.listViewDesigner = (ControlDesigner)Activator.CreateInstance(tListViewDesigner, BindingFlags.Instance | BindingFlags.Public, null, null, null);
             this.designerFilter = this.listViewDesigner;
@@ -387,8 +384,8 @@ namespace BrightIdeasSoftware.Design
             private void EditValue(ComponentDesigner componentDesigner, IComponent iComponent, string propertyName) {
                 // One more complication. The ListViewActionList classes uses an internal class, EditorServiceContext, to 
                 // edit the items/columns/groups collections. So, we use reflection to bypass the data hiding.
-                Type tEditorServiceContext = Type.GetType("System.Windows.Forms.Design.EditorServiceContext, System.Design");
-                tEditorServiceContext.InvokeMember("EditValue", BindingFlags.InvokeMethod | BindingFlags.Static, null, null, new object[] { componentDesigner, iComponent, propertyName });
+                Type tEditorServiceContext = typeof(ControlDesigner).Assembly.GetType("System.Windows.Forms.Design.EditorServiceContext", throwOnError: true);
+                tEditorServiceContext.InvokeMember("EditValue", BindingFlags.InvokeMethod | BindingFlags.Static | BindingFlags.Public, null, null, new object[] { componentDesigner, iComponent, propertyName });
             }
 
             private void SetValue(object target, string propertyName, object value) {

@@ -720,7 +720,7 @@ namespace BrightIdeasSoftware {
          Description("Name of the image that will be shown in the column header."),
          DefaultValue(null),
          TypeConverter(typeof(ImageKeyConverter)),
-         Editor("System.Windows.Forms.Design.ImageIndexEditor, System.Design, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a", typeof(UITypeEditor)),
+         Editor("System.Windows.Forms.Design.ImageIndexEditor, System.Windows.Forms.Design", typeof(UITypeEditor)),
          RefreshProperties(RefreshProperties.Repaint)]
         public string HeaderImageKey {
             get { return headerImageKey; }
