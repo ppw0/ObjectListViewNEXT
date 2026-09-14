@@ -6,6 +6,6 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ObjectListView\ObjectListView2022NET.csproj" />
+    <ProjectReference Include="..\ObjectListView\ObjectListViewNEXT.csproj" />
   </ItemGroup>
 </Project>
