@@ -3,17 +3,17 @@
     <OutputType>Library</OutputType>
     <TargetFrameworks>net10.0-windows10.0.19041.0</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
-    <ApplicationIcon />
-    <StartupObject />
-    <PackageId>ObjectListView.Repack.NET6Plus</PackageId>
-    <Authors>nasisakk</Authors>
+    <PackageId>ObjectListViewNEXT</PackageId>
+    <Authors>Phillip Piper;ObjectListViewNEXT contributors</Authors>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <Product>ObjectListView (repack for .NET)</Product>
-    <Description>ObjectListView is a .NET ListView wired on caffeine, guarana and steroids. More calmly, it is a C# wrapper around a .NET ListView, which makes the ListView much easier to use and teaches it lots of neat new tricks.</Description>
+    <Product>ObjectListViewNEXT</Product>
+    <Description>ObjectListViewNEXT is a Windows Forms ListView for displaying model objects, with filtering, editing, grouping, custom rendering, and tree views. This fork targets .NET 10.</Description>
     <Copyright>Copyright 2006-2016 Bright Ideas Software</Copyright>
-    <RepositoryUrl>https://github.com/nasisakk/ObjectListViewRepack</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/nasisakk/ObjectListViewRepack</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/ppw0/ObjectListViewNEXT</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/ppw0/ObjectListViewNEXT</PackageProjectUrl>
     <PackageVersion>2.9.5</PackageVersion>
     <Version>2.9.5</Version>
     <FileVersion>2.9.5</FileVersion>
@@ -23,9 +23,7 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <ItemGroup>
+    <None Include="..\..\..\README.md" Pack="true" PackagePath="\" />
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
