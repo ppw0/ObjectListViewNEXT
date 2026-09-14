@@ -1,4 +1,4 @@
-/*
+﻿/*
  * [File purpose]
  * Author: Phillip Piper
  * Date: 10/25/2008 10:31 PM
@@ -17,7 +17,7 @@ namespace BrightIdeasSoftware.Tests
     [SetUpFixture]
     public class MyGlobals
     {
-        [SetUp]
+        [OneTimeSetUp]
         public void RunBeforeAnyTests()
         {
             MyGlobals.mainForm = new MainForm();
@@ -26,7 +26,7 @@ namespace BrightIdeasSoftware.Tests
         }
         public static MainForm mainForm;
 
-        [TearDown]
+        [OneTimeTearDown]
         public void RunAfterAnyTests()
         {
             MyGlobals.mainForm.Close();
